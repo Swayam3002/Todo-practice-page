@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Todos</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>All Todos</h1>
+    <% for(todo of todos) { %>
+        <div class="todo">
+            <h3 class="task">Task:<%= todo.title %></h3>
+            <h4 class="completed">Completed: <%= todo.completed %></h4>
+            <a href="http://localhost:3000/todos/<%= todo.id %>">View in detail</a>
+            <a href="http://localhost:3000/todos/<%= todo.id %>/edit">Update a task</a>
+            <form method="post" action="/todos/<%= todo.id %>?_method=DELETE">
+                <button type="submit">Delete a task</button>
+            </form>
+        </div>
+       <%}%>
+
+       <br>
+       <br>
+       <a href="http://localhost:3000/todos/new">Add a new task</a>
+    
+</body>
+</html>

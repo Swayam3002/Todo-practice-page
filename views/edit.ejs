@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Updating a Status</title>
+</head>
+<body>
+    <h2>Update Task Status</h2>
+    <p>Post id : <%= todo.id %></p>
+    <p>Task: <%= todo.title %></p>
+    <p>Current Status: <%= todo.completed %></p>
+
+    <form method="post" action="/todos/<%= todo.id %>?_method=PATCH">
+        <input type="text" name="completed" placeholder="Completed? (true/false)" >
+        <button type="submit">Update Task</button>
+    </form>
+
+</body>
+</html>
